@@ -28,6 +28,8 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: android-actions/setup-android@v3
+        with:
+          packages: ""  # el runner ya trae el SDK; el paquete 'tools' por defecto ya no existe
       - run: npm ci
       - run: npx cap sync android
       - name: Compilar APK debug
@@ -62,6 +64,8 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: android-actions/setup-android@v3
+        with:
+          packages: ""  # el runner ya trae el SDK; el paquete 'tools' por defecto ya no existe
       - run: npm ci
       - run: npx cap sync android
       - name: Compilar AAB release
