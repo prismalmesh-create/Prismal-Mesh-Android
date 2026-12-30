@@ -1,42 +1,31 @@
 import type { CapacitorConfig } from "@capacitor/cli";
 
 // App de Android de Prismal Mesh.
-// La app abre la tienda publicada en https://prismalmesh.com dentro de un WebView.
-// Así, cada cambio de la tienda (productos, precios, diseño) se ve en la app sin publicar
-// una versión nueva en Google Play. Si no hay internet, se muestra www/error.html.
+// Empaqueta el export estático de Prismal-Mesh-Web en www/ (catálogo, precios y stock se
+// siguen cargando en vivo desde Supabase). Mercado Pago se abre en Chrome Custom Tabs
+// (@capacitor/browser) y regresa a la app mediante Android App Links.
 const config: CapacitorConfig = {
   appId: "com.prismalmesh.tienda",
   appName: "Prismal Mesh",
-  webDir: "www",
+  webDir: "dist-web",
   backgroundColor: "#0E0E10",
   server: {
-    url: "https://prismalmesh.com",
+    androidScheme: "https",
     errorPath: "error.html",
-    // Sitios que se abren DENTRO de la app. Cualquier otro enlace se abre en el navegador.
-    // Mercado Pago hace falta para pagar sin salir de la app.
-    allowNavigation: [
-      "prismalmesh.com",
-      "*.prismalmesh.com",
-      "*.mercadopago.com",
-      "*.mercadopago.com.mx",
-      "*.mercadolibre.com",
-      "*.mercadolibre.com.mx",
-      "*.mlstatic.com",
-    ],
   },
   android: {
     allowMixedContent: false,
   },
   plugins: {
     SplashScreen: {
-      launchShowDuration: 1500,
+      launchShowDuration: 600,
       launchAutoHide: true,
       backgroundColor: "#0E0E10",
       showSpinner: false,
     },
-    StatusBar: {
+    SystemBars: {
+      insetsHandling: "css",
       style: "DARK",
-      backgroundColor: "#0E0E10",
     },
   },
 };
