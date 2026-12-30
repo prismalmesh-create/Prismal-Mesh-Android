@@ -1,8 +1,8 @@
 import type { CapacitorConfig } from "@capacitor/cli";
 
 // App de Android de Prismal Mesh.
-// Empaqueta el export estático de Prismal-Mesh-Web en www/ (catálogo, precios y stock se
-// siguen cargando en vivo desde Supabase). Mercado Pago se abre en Chrome Custom Tabs
+// Empaqueta el export estático de Prismal-Mesh-Web en dist-web/ (catálogo, precios y stock se
+// siguen cargando en vivo desde Supabase). Openpay se abre en Chrome Custom Tabs
 // (@capacitor/browser) y regresa a la app mediante Android App Links.
 const config: CapacitorConfig = {
   appId: "com.prismalmesh.tienda",

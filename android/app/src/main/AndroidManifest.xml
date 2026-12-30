@@ -42,7 +42,7 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-            <!-- Android App Links: regreso desde Mercado Pago (Chrome Custom Tabs) y enlaces de productos -->
+            <!-- Android App Links: regreso desde Openpay (Chrome Custom Tabs) y enlaces de productos -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
