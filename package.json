@@ -1,18 +1,21 @@
 {
   "name": "prismal-mesh-android",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "App de Android de Prismal Mesh (Capacitor). Muestra la tienda https://prismalmesh.com dentro de una app.",
+  "description": "App de Android de Prismal Mesh (Capacitor). Empaqueta la tienda estática con navegación nativa, Chrome Custom Tabs y App Links.",
   "scripts": {
     "sync": "cap sync android",
+    "sync:web": "bash scripts/sync-web.sh",
     "open": "cap open android",
     "icons": "python3 scripts/make-icons.py"
   },
   "dependencies": {
     "@capacitor/android": "^8.0.0",
+    "@capacitor/app": "^8.0.0",
+    "@capacitor/browser": "^8.0.0",
     "@capacitor/core": "^8.0.0",
-    "@capacitor/splash-screen": "^8.0.0",
-    "@capacitor/status-bar": "^8.0.0"
+    "@capacitor/share": "^8.0.0",
+    "@capacitor/splash-screen": "^8.0.0"
   },
   "devDependencies": {
     "@capacitor/cli": "^8.0.0",

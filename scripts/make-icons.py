@@ -16,9 +16,11 @@ ROOT = Path(__file__).resolve().parent.parent
 RES = ROOT / "android/app/src/main/res"
 BG = (14, 14, 16, 255)  # #0E0E10
 
-mark = Image.open(ROOT / "brand/logo-mark-original.png").convert("RGBA")
+with Image.open(ROOT / "brand/logo-mark-original.png") as raw_mark:
+    mark = raw_mark.convert("RGBA")
 bb = mark.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox()
-mark = mark.crop(bb)  # recorta márgenes transparentes
+if bb is not None:
+    mark = mark.crop(bb)  # recorta márgenes transparentes
 
 
 def fit(img, box):
@@ -58,7 +60,8 @@ for name, k in densities.items():
 
 # Pantalla de carga: mismas medidas que los archivos existentes, fondo oscuro y marca al centro.
 for f in RES.glob("drawable*/splash.png"):
-    w, h = Image.open(f).size
+    with Image.open(f) as existing:
+        w, h = existing.size
     centered(Image.new("RGBA", (w, h), BG), fit(mark, min(w, h) * 0.34)).convert("RGB").save(f, optimize=True)
 
 # Gráficos para la ficha de Google Play
