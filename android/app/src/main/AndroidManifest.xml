@@ -52,6 +52,7 @@
                 <data android:scheme="https" android:host="prismalmesh.com" android:pathPrefix="/cancelado" />
                 <data android:scheme="https" android:host="prismalmesh.com" android:pathPrefix="/producto" />
                 <data android:scheme="https" android:host="prismalmesh.com" android:pathPrefix="/tienda" />
+                <data android:scheme="https" android:host="prismalmesh.com" android:pathPrefix="/pedidos" />
             </intent-filter>
 
         </activity>
